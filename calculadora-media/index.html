@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de Média · Inglid Sandeski</title>
+  <meta name="description" content="Calcule sua média simples ou ponderada e veja na hora se está aprovado, em exame ou reprovado.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div class="wrap">
+      <a href="../" class="logo">inglid<span>.dev</span></a>
+      <a href="../#projetos" class="back">← Voltar ao portfólio</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="intro">
+      <p class="label">// mini projeto</p>
+      <h1>Calculadora de <em>média</em></h1>
+      <p class="lead">Digite suas notas (e os pesos, se houver) e descubra na hora sua média e sua situação na disciplina.</p>
+    </header>
+
+    <div class="layout">
+      <section class="card" aria-labelledby="t-notas">
+        <div class="card-head">
+          <h2 id="t-notas">Notas</h2>
+          <div class="switch" role="group" aria-label="Tipo de média">
+            <button type="button" id="modo-simples" aria-pressed="true">Simples</button>
+            <button type="button" id="modo-ponderada" aria-pressed="false">Ponderada</button>
+          </div>
+        </div>
+
+        <div class="cols-head" aria-hidden="true">
+          <span>Avaliação</span><span>Nota (0 a 10)</span><span class="peso-col">Peso</span><span></span>
+        </div>
+        <ol id="lista" class="lista"></ol>
+
+        <button type="button" id="add" class="btn-ghost">+ Adicionar nota</button>
+
+        <details class="config">
+          <summary>Regras da disciplina</summary>
+          <div class="config-grid">
+            <label>Média para aprovação
+              <input type="number" id="min-aprov" value="7" min="0" max="10" step="0.1" inputmode="decimal">
+            </label>
+            <label>Média mínima para exame
+              <input type="number" id="min-exame" value="5" min="0" max="10" step="0.1" inputmode="decimal">
+            </label>
+          </div>
+          <p class="hint">Cada instituição tem a sua regra. Ajuste os valores conforme o plano de ensino.</p>
+        </details>
+      </section>
+
+      <section class="card resultado" aria-live="polite" aria-labelledby="t-res">
+        <h2 id="t-res">Resultado</h2>
+        <div class="anel" id="anel" style="--p:0">
+          <div class="anel-in">
+            <span class="media" id="media">–</span>
+            <span class="de">média</span>
+          </div>
+        </div>
+        <p class="situacao" id="situacao">Preencha ao menos uma nota.</p>
+        <p class="detalhe" id="detalhe"></p>
+        <button type="button" id="limpar" class="btn-ghost small">Limpar tudo</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <span>Feito por <a href="../">Inglid Sandeski</a> com HTML, CSS e JavaScript.</span>
+    <a href="https://github.com/inglid-sandeski/inglid-sandeski.github.io/tree/main/calculadora-media" target="_blank" rel="noopener">Ver código no GitHub →</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
